@@ -643,6 +643,9 @@ class Component extends DCLogic {
     var THREE = window.THREE;
     if (!cv || !imgs.length || reduce || !THREE) return;
     if (window.innerHeight > 2600) return;
+    // phones and tablets scroll natively on a separate thread, so a canvas redrawn from JS lags behind
+    // the finger and stutters on fast flicks: there the plain images stay
+    if (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
     var renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' });
