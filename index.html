@@ -86,6 +86,9 @@ input[type=range]{accent-color:#DDFF3D}
 .ph{display:block}
 /* work grid: masonry-style cards, height follows each cover's own ratio */
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:clamp(40px,4vw,64px) clamp(16px,2vw,32px);align-items:start}
+/* masonry: script sets each card's row span; cards keep their order and start under the column that frees up first */
+.wgrid.msn{grid-auto-rows:4px;row-gap:0}
+.wgrid.msn > .wk{padding-bottom:clamp(40px,4vw,64px)}
 .tile{position:relative;display:flex;flex-direction:column;gap:18px;width:100%;margin:0;padding:0;border:0;background:none;color:#F2F1EC;cursor:pointer;text-align:left;font:inherit}
 .tile .ti{position:relative;display:block;overflow:hidden;background:#141415}
 .tile .ti img{display:block;width:100%;height:auto;object-fit:cover;transition:transform 1.1s cubic-bezier(.16,1,.3,1),filter .6s}
@@ -624,6 +627,32 @@ class Component extends DCLogic {
     } catch (e) { this._lenis = null; }
   }
 
+  // Projects masonry: each card spans as many 4px rows as it is tall, so the next card fills the shortest column
+  initMasonry(root) {
+    var grid = root.querySelector('.wgrid');
+    if (!grid || !window.getComputedStyle) return;
+    var ROW = 4;
+    var cells = Array.prototype.slice.call(grid.children).filter(function (c) { return c.classList.contains('wk'); });
+    var lay = function () {
+      grid.classList.add('msn');
+      cells.forEach(function (c) {
+        var t = c.firstElementChild; if (!t) return;
+        var pb = parseFloat(getComputedStyle(c).paddingBottom) || 0;
+        c.style.gridRowEnd = 'span ' + Math.max(1, Math.ceil((t.getBoundingClientRect().height + pb) / ROW));
+      });
+    };
+    lay();
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { lay(); });
+      cells.forEach(function (c) { if (c.firstElementChild) ro.observe(c.firstElementChild); });
+      this._clean.push(function () { ro.disconnect(); });
+    } else {
+      window.addEventListener('resize', lay);
+      this._clean.push(function () { window.removeEventListener('resize', lay); });
+    }
+    this._clean.push(function () { grid.classList.remove('msn'); cells.forEach(function (c) { c.style.gridRowEnd = ''; }); });
+  }
+
   // Projects: every work image re-rendered on ONE fixed full-screen WebGL canvas, bowing with scroll velocity
   initWork(root, reduce) {
     var self = this;
@@ -863,6 +892,9 @@ class Component extends DCLogic {
       hero.addEventListener('pointermove', onMove);
       this._clean.push(function () { hero.removeEventListener('pointermove', onMove); });
     }
+
+    // masonry work grid
+    try { this.initMasonry(root); } catch (err) {}
 
     // smooth scroll + WebGL work images
     this.initLenis(reduce);
