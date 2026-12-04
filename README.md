@@ -19,5 +19,6 @@ My portfolio site, designed and built with AI-assisted coding.
 - Heavy effects switch off on touch devices and with reduced motion, and plain images show instead
 
 ## Structure
-The whole site is one file, `index.html`, with images and libraries embedded.
+The site is `index.html` with libraries and the first projects' images embedded;
+images for newer projects live in `img/`.
 `og.jpg` is the link preview image. No build step; served with GitHub Pages from `main`.
