@@ -125,6 +125,18 @@ input[type=range]{accent-color:#DDFF3D}
 .cycd:has(#hc0:checked) label[for=hc0],.cycd:has(#hc1:checked) label[for=hc1],.cycd:has(#hc2:checked) label[for=hc2]{background:#DDFF3D;border-color:#DDFF3D;color:#0A0A0B}
 .cycd:has(.cyc-r:focus-visible) .cyc-b{outline:none}
 .cycd:has(#hc0:focus-visible) label[for=hc0],.cycd:has(#hc1:focus-visible) label[for=hc1],.cycd:has(#hc2:focus-visible) label[for=hc2]{outline:2px solid #F2F1EC;outline-offset:3px}
+/* rooftop couriers upgrade demo */
+.rc-s{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:16px}
+.rc-s b{font-weight:500}.rc-s i{font-style:normal;color:#F4B62C}
+.rc-bar{grid-column:1 / -1;position:relative;height:10px;border-radius:5px;background:#082A2D;overflow:hidden}
+.rc-bar span{position:absolute;left:0;top:0;bottom:0;background:#F4B62C;transition:width .4s ease}.rc-bar .rc-on{background:#8CD0BE}
+.rc-lv{flex:none;padding:8px 14px;border-radius:10px;background:#F2F1EC;color:#12262B;font-size:16px;white-space:nowrap}.rc-lv b{font-weight:500}
+.rc-up,.rc-win{min-height:56px;width:100%;padding:10px 18px;border-radius:12px;font:inherit;font-size:18px;font-weight:500;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+.rc-up{border:2px solid #12262B;background:#DE4526;color:#FFFFFF;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 6px 0 #8E2410}
+.rc-up:disabled{border:2px dashed #A9BBC2;background:#4A5F69;color:#FFFFFF;box-shadow:none;cursor:not-allowed}
+.rc-win{border:2px solid #12262B;background:#F4B62C;color:#12262B;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 6px 0 #A8720C}
+.rc-up:not(:disabled):active,.rc-win:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 #000}
+.rc-up:focus-visible,.rc-win:focus-visible{outline:2px solid #F2F1EC;outline-offset:4px}
 /* taksi defteri day-entry demo */
 .tx-c{min-width:0;background:#FFFFFF;border:1px solid #E6E5E0;border-radius:18px;padding:16px}
 .tx-h{display:flex;justify-content:space-between;gap:12px;font-size:18px;font-weight:500;padding:2px 2px 10px}
@@ -199,6 +211,7 @@ html{scroll-behavior:auto}
 <div data-trail="" aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; isolation: isolate">
 <img class="tr" src="img/trail-worth-it.jpg" alt="" width="340" height="399" style="aspect-ratio: 340 / 399">
 <img class="tr w" src="img/trail-taksi.webp" alt="" width="440" height="352" style="aspect-ratio: 440 / 352">
+<img class="tr w" src="img/trail-rooftop.webp" alt="" width="440" height="328" style="aspect-ratio: 440 / 328">
 <img class="tr w" src="img/trail-dropscape.jpg" alt="" width="440" height="250" style="aspect-ratio: 440 / 250">
 <img class="tr" src="img/trail-halcyon.jpg" alt="" width="340" height="425" style="aspect-ratio: 340 / 425">
 <img class="tr w" src="img/trail-yk-web.jpg" alt="" width="440" height="249" style="aspect-ratio: 440 / 249">
@@ -225,7 +238,7 @@ html{scroll-behavior:auto}
 <section id="work" style="max-width: 1440px; margin: 0 auto; padding: clamp(80px,10vw,150px) clamp(20px,4vw,48px) clamp(64px,8vw,120px); display: flex; flex-direction: column; gap: clamp(32px,4vw,56px)">
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
 <h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 7vw, 104px); line-height: .95; letter-spacing: -.02em">Projects</h2>
-<p style="margin: 0; max-width: 380px; color: #9A9A94; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.7">(09) Pick a project to open its case study.</p>
+<p style="margin: 0; max-width: 380px; color: #9A9A94; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.7">(10) Pick a project to open its case study.</p>
 </div>
 
 <div class="wgrid">
@@ -248,6 +261,13 @@ html{scroll-behavior:auto}
 <button type="button" class="tile" data-tile="taksi" aria-expanded="false" aria-controls="taksi" data-on-click="openTaksi">
 <span class="ti"><img src="img/taksi-cover.webp" alt="Taksi Ledger on a laptop and a phone leaning on a worn notebook, on a taxi-yellow background with a checker stripe" width="2240" height="1792" data-gl="" style="aspect-ratio: 2240 / 1792"><span class="pill" aria-hidden="true">Case study <span>↓</span></span><span class="cl l" aria-hidden="true">View</span><span class="cl r" aria-hidden="true">UX · UI</span></span>
 <span class="tm"><span class="tt">Taksi Ledger</span><span class="tg">App · 2026</span></span>
+</button>
+</div>
+
+<div class="wk">
+<button type="button" class="tile" data-tile="rooftop" aria-expanded="false" aria-controls="rooftop" data-on-click="openRooftop">
+<span class="ti"><img src="img/rooftop-cover.webp" alt="Rooftop Couriers: a courier in a yellow raincoat leaps out of a tablet and swings on a rope to a phone, on a deep teal background" width="2240" height="1672" data-gl="" style="aspect-ratio: 2240 / 1672"><span class="pill" aria-hidden="true">Case study <span>↓</span></span><span class="cl l" aria-hidden="true">View</span><span class="cl r" aria-hidden="true">Game UI</span></span>
+<span class="tm"><span class="tt">Rooftop Couriers</span><span class="tg">Game UI · 2027</span></span>
 </button>
 </div>
 
@@ -403,7 +423,7 @@ html{scroll-behavior:auto}
 <div style="max-width: 1440px; margin: 0 auto; padding: clamp(40px,5vw,72px) clamp(20px,4vw,48px) 0; display: flex; flex-direction: column; gap: clamp(32px,4vw,56px)">
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">05 / Concept redesign</span>
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">06 / Concept redesign</span>
 <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8.4vw, 132px); line-height: .9; letter-spacing: -.025em">Yapı Kredi <span style="font-style: italic">Mobile</span></h3>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">
@@ -522,7 +542,7 @@ html{scroll-behavior:auto}
 
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">04 / Student project</span>
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">05 / Student project</span>
 <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 11vw, 170px); line-height: .88; letter-spacing: -.03em">Courier<span style="font-style: italic">Tri</span></h3>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">
@@ -621,7 +641,7 @@ html{scroll-behavior:auto}
 
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">06 / Student project</span>
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">07 / Student project</span>
 <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8.4vw, 132px); line-height: .9; letter-spacing: -.025em">Mystery <span style="font-style: italic">Box</span></h3>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">
@@ -708,7 +728,7 @@ html{scroll-behavior:auto}
 
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">08 / Student project</span>
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">09 / Student project</span>
 <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 8.4vw, 132px); line-height: .9; letter-spacing: -.025em">Darkness <span style="font-style: italic">in Art</span></h3>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">
@@ -805,7 +825,7 @@ html{scroll-behavior:auto}
 
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">09 / Student project</span>
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">10 / Student project</span>
 <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 11vw, 170px); line-height: .88; letter-spacing: -.03em">Drop<span style="font-style: italic">Scape</span></h3>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">
@@ -951,7 +971,7 @@ html{scroll-behavior:auto}
 
 <div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
-<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">07 / Student project</span>
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">08 / Student project</span>
 <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 11vw, 170px); line-height: .88; letter-spacing: -.03em">Halcyon</h3>
 </div>
 <dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">
@@ -1174,6 +1194,104 @@ html{scroll-behavior:auto}
 </div>
 </article>
 
+<!-- PROJECT ROOFTOP -->
+<article id="rooftop" data-case="rooftop" class="case" tabindex="-1" aria-label="Rooftop Couriers case study" style="display: none; border-top: 1px solid rgba(255,255,255,.14)">
+<div style="max-width: 1440px; margin: 0 auto; padding: 20px clamp(20px,4vw,48px) 0; display: flex; justify-content: space-between; align-items: center; gap: 16px">
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9A94">Case study</span>
+<button type="button" class="ghost" data-on-click="closeCase" style="height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: transparent; color: #F2F1EC; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer">Close ×</button>
+</div>
+<div style="max-width: 1440px; margin: 0 auto; padding: clamp(40px,5vw,72px) clamp(20px,4vw,48px) clamp(80px,10vw,150px); display: flex; flex-direction: column; gap: clamp(56px,7vw,104px)">
+
+<div class="rv" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+<span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">04 / Game interface</span>
+<h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 11vw, 170px); line-height: .88; letter-spacing: -.03em">Rooftop <span style="font-style: italic">Couriers</span></h3>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: auto auto; gap: 8px 28px; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase">
+<dt style="color: #9A9A94">Type</dt><dd style="margin: 0">3v3 mobile game UI</dd>
+<dt style="color: #9A9A94">Year</dt><dd style="margin: 0">2027</dd>
+<dt style="color: #9A9A94">Scope</dt><dd style="margin: 0">10 screens, phone and tablet</dd>
+<dt style="color: #9A9A94">Tools</dt><dd style="margin: 0">Figma, Claude, Higgsfield</dd>
+</dl>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px clamp(32px,6vw,96px); align-items: flex-start">
+<p class="rv" style="flex: 1.4 1 420px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.12; letter-spacing: -.01em; text-wrap: pretty">Two courier crews race across the roofs of a harbour town for the same parcel. The interface has one job: <span style="font-style: italic; color: #DDFF3D">never make the player stop and wonder</span>.</p>
+<div class="rv" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 18px; color: #C9C8C2">
+<p style="margin: 0">It began with 17 screenshots of a popular mobile shooter. Its lobby asks for attention with 11 event icons at once, and yellow competes in four different places.</p>
+<p style="margin: 0">I wrote down every point that makes a player hesitate and solved them in a new world. The interface is made from the town itself: enamel signs, screws and shipping labels.</p>
+<p style="margin: 0; align-self: flex-start; padding: 12px 14px; background: #DDFF3D; color: #0A0A0B; font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.6; rotate: -1.5deg">Fictional portfolio project. The game is in Turkish.</p>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">Four screens, four decisions</span><p style="margin: 0; max-width: 640px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; text-wrap: pretty">Each screen answers one thing that slowed the player down in the original.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(max(420px, 45%), 100%), 1fr)); gap: 48px clamp(16px,2vw,32px); align-items: start">
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 18px"><img src="img/rooftop-p-lobby.webp" alt="Lobby: a courier on a terrace above the harbour, a neighbourhood board and one large red Set off button" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="display: flex; flex-direction: column; gap: 10px"><h4 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05">One main action in the lobby.</h4><p style="margin: 0; color: #9A9A94">Before: events filled the right side of the screen, most of them with an alert badge.</p><p style="margin: 0; color: #F2F1EC">Now: events live on one neighbourhood board. Tile red appears only on the button that starts the game.</p></figcaption></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 18px; transition-delay: .1s"><img src="img/rooftop-p-route.webp" alt="Route selection: four mode cards, the first one larger and highlighted, the last one chained and locked" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="display: flex; flex-direction: column; gap: 10px"><h4 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05">The card chooses, the button plays.</h4><p style="margin: 0; color: #9A9A94">Before: the big button under the selected mode collected a reward instead of starting a match.</p><p style="margin: 0; color: #F2F1EC">Now: the chosen card grows and the rest go dark. A locked route is chained and says the day and hour it opens.</p></figcaption></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 18px"><img src="img/rooftop-p-match.webp" alt="Match screen: score shown as parcels at the top, target ringed in yellow, a large red Grab button" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="display: flex; flex-direction: column; gap: 10px"><h4 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05">The score counts parcels.</h4><p style="margin: 0; color: #9A9A94">Before: aiming covered the controls, and the names of distant players overlapped.</p><p style="margin: 0; color: #F2F1EC">Now: three parcel slots hold the score, a ring and an arrow mark the target, and the most used button is the biggest.</p></figcaption></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 18px; transition-delay: .1s"><img src="img/rooftop-p-offer.webp" alt="Offer window with its contents, end date, a price button and a Not now button" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="display: flex; flex-direction: column; gap: 10px"><h4 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05">An offer closes in one tap.</h4><p style="margin: 0; color: #9A9A94">Before: closing it opened a second “Are you sure?” window, and it was unclear what “No” refused.</p><p style="margin: 0; color: #F2F1EC">Now: “Not now” closes it at once. The contents, the end time and the fact that it will return are written out.</p></figcaption></figure>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">Winning and losing</span><p style="margin: 0; max-width: 640px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; text-wrap: pretty">The result reads like a delivery slip. When you lose, the weather, the pose and the sign change too.</p></div>
+<img class="rv" src="img/rooftop-weather.webp" alt="Two weathers side by side: a tablet in the sun shows the delivered screen with a cheering courier, a phone in the rain shows the returned screen with the courier sitting on a crate" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 2240 / 1260; border-radius: 14px; background: #10484A">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px clamp(24px,4vw,64px)">
+<p class="rv" style="margin: 0; color: #9A9A94">Before: the character smiled in the same pose after a defeat, and a win shouted reward, quest, bonus and advert all at once.</p>
+<p class="rv" style="margin: 0; color: #F2F1EC">Now: the losing slip explains why the match was lost and what to try next time.</p>
+</div>
+</div>
+
+<div class="rv rc" data-rcd="" style="border: 1px solid rgba(255,255,255,.14); border-radius: 28px; background: #0E4346; display: flex; flex-wrap: wrap; overflow: hidden">
+<div style="flex: 1 1 260px; min-width: 0; min-height: 300px; background: #CFE3D8; position: relative"><img src="img/rooftop-deniz.webp" alt="Deniz, a courier in a yellow raincoat, standing on a round platform" loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%"></div>
+<div style="flex: 1.35 1 340px; min-width: 0; padding: clamp(24px,3vw,44px); display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: 40px; line-height: 1">Deniz</span><span style="color: #A9CDC4; font-size: 14px">Courier</span></span><span class="rc-lv" aria-live="polite">Level <b data-rc-lv="">7</b></span></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="rc-s"><span>Speed</span><span><b data-rc-v="s">74</b> <i data-rc-a="s">+3</i></span><span class="rc-bar"><span data-rc-b="s" style="width: 77%"></span><span class="rc-on" style="width: 74%" data-rc-o="s"></span></span></div><div class="rc-s"><span>Climb</span><span><b data-rc-v="c">81</b> <i data-rc-a="c">+2</i></span><span class="rc-bar"><span data-rc-b="c" style="width: 83%"></span><span class="rc-on" style="width: 81%" data-rc-o="c"></span></span></div><div class="rc-s"><span>Carry</span><span><b data-rc-v="l">52</b> <i data-rc-a="l">+1</i></span><span class="rc-bar"><span data-rc-b="l" style="width: 53%"></span><span class="rc-on" style="width: 52%" data-rc-o="l"></span></span></div><div class="rc-s"><span>Health</span><span><b data-rc-v="h">3.200</b> <i data-rc-a="h">+120</i></span><span class="rc-bar"><span data-rc-b="h" style="width: 66.4%"></span><span class="rc-on" style="width: 64%" data-rc-o="h"></span></span></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto"><button type="button" class="rc-up" data-rc-up="" disabled>550 short</button><span data-rc-note="" aria-live="polite" style="color: #CFE3D8; font-size: 14px">About 3 wins away</span></div>
+</div>
+<div style="flex: 1 1 280px; min-width: 0; padding: clamp(24px,3vw,44px); background: #0A3336; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #F4B62C">Try the upgrade</span><p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 30px; line-height: 1.1">Not enough coins? The button says so before you press it.</p><p style="margin: 0; color: #A9CDC4; font-size: 15px">In the original the upgrade button stayed bright green even when you could not pay.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><span style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #A9CDC4">Coins</span><output data-rc-coin="" style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(52px, 5vw, 76px); line-height: .95; color: #F4B62C">4.250</output></span><button type="button" class="rc-win" data-rc-win="">Win a match, +200</button></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">From phone to tablet</span><p style="margin: 0; max-width: 640px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; text-wrap: pretty">The extra space on the tablet went to information. The phone explains only the chosen route, the tablet explains all four.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px clamp(16px,2vw,32px); align-items: flex-end">
+<figure class="rv" style="flex: 1 1 320px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="img/rooftop-p-route.webp" alt="Route selection on the phone with one description at the bottom" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Phone</figcaption></figure>
+<figure class="rv" style="flex: 1.25 1 380px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; transition-delay: .1s"><img src="img/rooftop-t-route.webp" alt="Route selection on the tablet with a description on every card" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1500 / 1125; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Tablet</figcaption></figure>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px clamp(16px,2vw,32px)">
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="img/rooftop-t-bag.webp" alt="Bag: six items on coloured cards and the details of the grappling hook on the right" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1500 / 1125; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Bag</figcaption><p style="margin: 0; color: #C9C8C2">List and detail sit side by side. Background colour and the number of stripes show the class of an item.</p></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 14px; transition-delay: .1s"><img src="img/rooftop-t-shop.webp" alt="Shop: one large storm pack and four smaller offers" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1500 / 1125; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Shop</figcaption><p style="margin: 0; color: #C9C8C2">Every offer is visible without scrolling, and only one of them stands out.</p></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 14px; transition-delay: .2s"><img src="img/rooftop-t-seal.webp" alt="Seal line: rewards hanging from a cable car line with the next reward lit up" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1500 / 1125; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Seal line</figcaption><p style="margin: 0; color: #C9C8C2">The reward path is a cable car line. Light and the yellow frame belong only to the next reward.</p></figure>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">The first version was flat</span><p style="margin: 0; max-width: 640px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; text-wrap: pretty">The screens worked, but they felt like an app, not a game. Ten problems were found and fixed over two review rounds.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(max(300px, 45%), 100%), 1fr)); gap: 24px clamp(16px,2vw,32px)">
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="img/rooftop-old-bag.webp" alt="First version of the bag: flat cream cards" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Bag, first version</figcaption></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 14px; transition-delay: .1s"><img src="img/rooftop-p-bag.webp" alt="Final version of the bag: raised cards with coloured backgrounds" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Bag, final version</figcaption></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 14px"><img src="img/rooftop-old-lobby.webp" alt="First version of the lobby: small flat white buttons" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Lobby, first version</figcaption></figure>
+<figure class="rv" style="margin: 0; display: flex; flex-direction: column; gap: 14px; transition-delay: .1s"><img src="img/rooftop-p-lobby.webp" alt="Final version of the lobby: thick teal buttons with icons that stick out" loading="lazy" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 739; border-radius: 14px; background: #10484A"><figcaption style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #9A9A94">Lobby, final version</figcaption></figure>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div class="rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 48px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #DDFF3D">A rule you can feel</span><p style="margin: 0; max-width: 640px; font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; text-wrap: pretty">Everything you press is raised, everything you read is flat. Players know what they can touch before they read it.</p></div>
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 12px"><div style="flex: 1 1 150px; padding: 18px; border-radius: 14px; background: #DE4526; color: #FFFFFF; border: 1px solid rgba(255,255,255,.14)"><span style="display: block; font-weight: 500">Tile red</span><span style="display: block; font-size: 14px">Main action on the screen</span></div><div style="flex: 1 1 150px; padding: 18px; border-radius: 14px; background: #F4B62C; color: #12262B; border: 1px solid rgba(255,255,255,.14)"><span style="display: block; font-weight: 500">Raincoat yellow</span><span style="display: block; font-size: 14px">Selected, ready or earned</span></div><div style="flex: 1 1 150px; padding: 18px; border-radius: 14px; background: #1F9C90; color: #06181A; border: 1px solid rgba(255,255,255,.14)"><span style="display: block; font-weight: 500">Tile teal</span><span style="display: block; font-size: 14px">Add and equipped</span></div><div style="flex: 1 1 150px; padding: 18px; border-radius: 14px; background: #6B2A5B; color: #FFFFFF; border: 1px solid rgba(255,255,255,.14)"><span style="display: block; font-weight: 500">Plum</span><span style="display: block; font-size: 14px">Rival crew and Express class</span></div><div style="flex: 1 1 150px; padding: 18px; border-radius: 14px; background: #DDBE8C; color: #12262B; border: 1px solid rgba(255,255,255,.14)"><span style="display: block; font-weight: 500">Kraft</span><span style="display: block; font-size: 14px">Information and reward tags</span></div><div style="flex: 1 1 150px; padding: 18px; border-radius: 14px; background: #4A5F69; color: #FFFFFF; border: 1px solid rgba(255,255,255,.14)"><span style="display: block; font-weight: 500">Grey</span><span style="display: block; font-size: 14px">Locked or not enough</span></div></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px clamp(24px,3vw,48px)">
+<div class="rv" style="border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; display: flex; flex-direction: column; gap: 14px"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9A94">How it was made</span><h4 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05">My decisions, AI as a tool.</h4><p style="margin: 0; color: #C9C8C2">I found the problems, chose the references, set the direction and made every final design decision. Claude helped me work through the interface, and Higgsfield generated the character, scene and item art. Buttons, icons and layout are editable vectors, not generated pictures.</p></div>
+<div class="rv" style="border-top: 1px solid rgba(255,255,255,.14); padding-top: 20px; display: flex; flex-direction: column; gap: 14px; transition-delay: .1s"><span style="font-family: 'Geist Mono', ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #9A9A94">Not tested yet</span><h4 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05">Next: five players.</h4><p style="margin: 0; color: #C9C8C2">This is a design study. It has not been tested with players, and the motion has not been tried in a game engine. The next step is a short test: can five people change the route and start a match, and what does “550 short” tell them?</p></div>
+</div>
+</div>
+</article>
+
 <!-- ABOUT -->
 <section id="about" style="border-top: 1px solid rgba(255,255,255,.14); background: #0E0E10">
 <div style="max-width: 1440px; margin: 0 auto; padding: clamp(80px,10vw,150px) clamp(20px,4vw,48px); display: flex; flex-direction: column; gap: clamp(48px,6vw,96px)">
@@ -1271,6 +1389,7 @@ class Component extends DCLogic {
         openDrop: () => this.openCase('dropscape'),
         openHalcyon: () => this.openCase('halcyon'),
         openTaksi: () => this.openCase('taksi'),
+        openRooftop: () => this.openCase('rooftop'),
         toggleMask: () => this.toggleMask(),
         closeCase: () => this.openCase(null),
         copyEmail: (e) => this.copyEmail(e.currentTarget)
@@ -1560,6 +1679,37 @@ class Component extends DCLogic {
     }
   }
 
+  initRooftop(root) {
+    var box = root.querySelector('[data-rcd]'); if (!box) return;
+    var COST = 4800, WIN = 200, START = 4250, coins = START, done = false;
+    var $ = function (s) { return box.querySelector(s); };
+    var up = $('[data-rc-up]'), win = $('[data-rc-win]'), note = $('[data-rc-note]');
+    var fmt = function (n) { return n.toLocaleString('tr-TR'); };
+    var S = { s: [74, 77, '+3', 74, 77], c: [81, 83, '+2', 81, 83], l: [52, 53, '+1', 52, 53], h: [3200, 3320, '+120', 64, 66.4] };
+    var draw = function () {
+      var miss = Math.max(0, COST - coins), n = Math.ceil(miss / WIN);
+      $('[data-rc-coin]').textContent = fmt(coins);
+      $('[data-rc-lv]').textContent = done ? '8' : '7';
+      up.disabled = done || miss > 0;
+      up.textContent = done ? 'Upgraded' : miss ? fmt(miss) + ' short' : 'Upgrade, ' + fmt(COST);
+      note.textContent = done ? 'Deniz is now level 8' : miss ? 'About ' + n + (n === 1 ? ' win' : ' wins') + ' away' : 'Ready to upgrade';
+      win.textContent = done ? 'Start again' : 'Win a match, +200';
+      win.disabled = !done && !miss;
+      win.style.opacity = win.disabled ? '.45' : '';
+      Object.keys(S).forEach(function (k) {
+        var v = S[k];
+        $('[data-rc-v="' + k + '"]').textContent = fmt(done ? v[1] : v[0]);
+        $('[data-rc-a="' + k + '"]').textContent = done ? '' : v[2];
+        $('[data-rc-o="' + k + '"]').style.width = (done ? v[4] : v[3]) + '%';
+      });
+    };
+    var onWin = function () { if (done) { done = false; coins = START; } else { coins += WIN; } draw(); if (win.disabled) up.focus({ preventScroll: true }); };
+    var onUp = function () { if (up.disabled) return; coins -= COST; done = true; draw(); win.focus({ preventScroll: true }); };
+    win.addEventListener('click', onWin); up.addEventListener('click', onUp);
+    this._clean.push(function () { win.removeEventListener('click', onWin); up.removeEventListener('click', onUp); });
+    draw();
+  }
+
   initTaksi(root) {
     var box = root.querySelector('[data-txd]'); if (!box) return;
     var num = function (el) { return Number(String(el.value).replace(/[^0-9]/g, '')) || 0; };
@@ -1669,6 +1819,9 @@ class Component extends DCLogic {
 
     // taksi defteri day-entry demo
     try { this.initTaksi(root); } catch (err) {}
+
+    // rooftop couriers upgrade demo
+    try { this.initRooftop(root); } catch (err) {}
 
     // masonry work grid
     try { this.initMasonry(root); } catch (err) {}
