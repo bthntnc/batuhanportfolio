@@ -1571,15 +1571,27 @@ class Component extends DCLogic {
     var maxAniso = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1;
     var items = [];
     var started = false;
+    // one cover per idle slot, so preparing them never holds up a scroll frame
+    var queue = [], pumping = false, dead = false;
+    var later = window.requestIdleCallback ? function (f) { window.requestIdleCallback(f, { timeout: 400 }); } : function (f) { setTimeout(f, 60); };
+    var pump = function () {
+      if (pumping || dead || !queue.length) return;
+      pumping = true;
+      later(function () { pumping = false; if (dead) return; var f = queue.shift(); if (f) f(); pump(); });
+    };
+    this._clean.push(function () { dead = true; });
     imgs.forEach(function (img) {
       var tile = img.closest('[data-tile]');
       var it = { img: img, mesh: null, hover: 0, hoverT: 0 };
       var make = function () {
         if (it.mesh || !img.naturalWidth) return;
         // copy the image at its natural size: the <img> itself reports its layout size, which breaks the upload
+        // a card is never drawn wider than about 1400 device pixels, so bigger covers are scaled down first
         var src = document.createElement('canvas');
-        src.width = img.naturalWidth; src.height = img.naturalHeight;
-        src.getContext('2d').drawImage(img, 0, 0);
+        var k = Math.min(1, 1400 / img.naturalWidth);
+        src.width = Math.round(img.naturalWidth * k); src.height = Math.round(img.naturalHeight * k);
+        var c2d = src.getContext('2d'); c2d.imageSmoothingQuality = 'high';
+        c2d.drawImage(img, 0, 0, src.width, src.height);
         var tex = new THREE.CanvasTexture(src);
         tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter;
         tex.generateMipmaps = true; tex.anisotropy = Math.min(8, maxAniso);
@@ -1592,13 +1604,15 @@ class Component extends DCLogic {
             uHover: { value: 0 }, uZoom: { value: T.hoverZoom }, uDim: { value: T.hoverDim }
           }
         });
+        if (renderer.initTexture) renderer.initTexture(tex);   // upload now, not in the frame the card first appears
         it.mesh = new THREE.Mesh(geo, mat);
         it.mesh.frustumCulled = false;
         scene.add(it.mesh);
         img.style.opacity = '0';                       // stays in flow at its layout position; the canvas draws it
         if (!started) { started = true; root.classList.add('glw'); cv.style.display = 'block'; }
       };
-      if (img.complete) make(); else img.addEventListener('load', make);
+      var ready = function () { queue.push(make); pump(); };
+      if (img.complete) ready(); else img.addEventListener('load', ready);
       if (tile) {
         var on = function () { it.hoverT = 1; }, off = function () { it.hoverT = 0; };
         tile.addEventListener('pointerenter', on); tile.addEventListener('pointerleave', off);
@@ -1654,6 +1668,7 @@ class Component extends DCLogic {
         var u = it.mesh.material.uniforms;
         u.uVelocity.value = vel; u.uSize.value.set(iw, ih); u.uHover.value = it.hover;
       }
+      self._workOn = visible > 0;                      // the hero backdrop rests while project images are on screen
       // render while anything is on screen or still moving; one last clear once nothing is left
       if (visible || moving) { renderer.render(scene, camera); idle = 0; }
       else if (idle++ < 2) renderer.render(scene, camera);
@@ -1893,19 +1908,20 @@ class Component extends DCLogic {
       gl.viewport(0, 0, w, hgt);
     };
     var sm = { x: 0.5, y: 0.5 };
-    var start = performance.now();
+    var clock = 20, prev = 0;                          // seconds; stands still while the backdrop rests
     var draw = function (now) {
+      clock += prev ? Math.min(64, now - prev) / 1000 : 0; prev = now;
       resize();
       sm.x += (mouse.x - sm.x) * 0.04; sm.y += (mouse.y - sm.y) * 0.04;
       gl.uniform2f(uR, canvas.width, canvas.height);
-      gl.uniform1f(uT, (now - start) / 1000 + 20);
+      gl.uniform1f(uT, clock);
       gl.uniform2f(uM, sm.x, sm.y);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     var visible = true, running = false;
     var loop = function (now) {
       if (!visible || document.hidden) { running = false; return; }
-      draw(now);
+      if (self._workOn) prev = now; else draw(now);    // the last frame stays on screen
       self._raf = requestAnimationFrame(loop);
     };
     var kick = function () { if (!running && !reduce) { running = true; self._raf = requestAnimationFrame(loop); } };
